@@ -1,0 +1,18 @@
+/* Sliding text for long titles (see Marquee.tsx). Global so it works on the
+   home screen, search results, library and the player alike. */
+@keyframes ep-marq {
+  0%, 14%   { transform: translate3d(0, 0, 0); }                    /* read the start */
+  74%, 90%  { transform: translate3d(var(--ep-shift, 0px), 0, 0); } /* glide, then read the end */
+  100%      { transform: translate3d(0, 0, 0); }                    /* quick return */
+}
+.ep-marq { display: block; max-width: 100%; min-width: 0; overflow: hidden; white-space: nowrap; }
+.ep-marq-in { display: inline-block; white-space: nowrap; }
+.ep-marq[data-slide="true"] .ep-marq-in {
+  animation: ep-marq var(--ep-dur, 8s) ease-in-out infinite;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  /* No motion: fall back to a normal ellipsis */
+  .ep-marq { text-overflow: ellipsis; }
+  .ep-marq-in, .ep-marq[data-slide="true"] .ep-marq-in { display: inline; animation: none; }
+}
